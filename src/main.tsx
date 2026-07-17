@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BookOpen, CheckCircle2, ChevronLeft, ChevronRight, Code2, Copy, Globe2, LockKeyhole, LogOut, Menu, RotateCcw, Search, ShieldCheck, Terminal, User, X } from 'lucide-react';
+import { BookOpen, CheckCircle2, ChevronLeft, ChevronRight, Code2, Copy, Globe2, LockKeyhole, LogOut, Menu, RotateCcw, Search, ShieldCheck, Terminal, X } from 'lucide-react';
 import { courseModules } from './courseData';
 import type { CourseModule, Lang } from './types';
 import './index.css';
@@ -8,11 +8,9 @@ import './index.css';
 const PROGRESS_KEY = 'cyber-course-progress-v1';
 const LANG_KEY = 'cyber-course-lang-v1';
 const LAST_POSITION_KEY = 'cyber-course-last-position-v1';
-const AUTH_KEY = 'cyber-course-auth-user-v1';
 const EXAM_ANSWERS_KEY = 'cyber-course-exam-answers-v1';
-const SAVED_CREDENTIALS_KEY = 'cyber-course-saved-credentials-v1';
-const AUTH_USER = 'allvasquez';
-const AUTH_PASSWORD = 'Aa0624??';
+const AUTH_KEY = 'cyber-course-auth-v1';
+const APP_PASSWORD = '1234';
 
 const codeExamples: Record<string, Array<{ label: string; lines: string[] }>> = {
   'gui-cli': [{ label: 'Terminal', lines: ['mkdir notas-seguridad'] }],
@@ -101,7 +99,7 @@ function moduleExamPassed(module: CourseModule, answers: Record<string, number> 
 function App() {
   const initialPosition = getInitialPosition();
   const [lang, setLang] = useState<Lang>(() => (localStorage.getItem(LANG_KEY) as Lang) || 'es');
-  const [authenticated, setAuthenticated] = useState(() => localStorage.getItem(AUTH_KEY) === AUTH_USER);
+  const [authenticated, setAuthenticated] = useState(() => localStorage.getItem(AUTH_KEY) === 'ok');
   const [moduleId, setModuleId] = useState(initialPosition.moduleId);
   const [lessonId, setLessonId] = useState(initialPosition.lessonId);
   const [completed, setCompleted] = useState<string[]>(() => JSON.parse(localStorage.getItem(PROGRESS_KEY) || '[]'));
@@ -151,10 +149,6 @@ function App() {
     ...current,
     [mid]: { ...(current[mid] || {}), [questionId]: optionIndex }
   }));
-  const logout = () => {
-    localStorage.removeItem(AUTH_KEY);
-    setAuthenticated(false);
-  };
   const resetCourse = () => {
     localStorage.removeItem(PROGRESS_KEY);
     localStorage.removeItem(LAST_POSITION_KEY);
@@ -167,6 +161,10 @@ function App() {
     setQuery('');
     setSidebar(false);
     window.scrollTo({top:0, behavior:'smooth'});
+  };
+  const logout = () => {
+    localStorage.removeItem(AUTH_KEY);
+    setAuthenticated(false);
   };
 
   useEffect(() => {
@@ -186,7 +184,7 @@ function App() {
   }, [examAnswers, moduleId]);
 
   if (!authenticated) {
-    return <LoginScreen onLogin={() => setAuthenticated(true)} />;
+    return <PasswordGate onUnlock={() => setAuthenticated(true)} />;
   }
 
   const SidebarContent = () => <div className="h-full overflow-y-auto p-4">
@@ -235,22 +233,19 @@ function App() {
 
 function Card({title,icon,children}:{title:string;icon:string;children:React.ReactNode}) { return <section className="rounded-2xl border border-slate-800 bg-slate-900/65 p-5 shadow-xl shadow-black/10 md:p-6"><h2 className="mb-4 flex items-center gap-2 text-xl font-bold"><span>{icon}</span>{title}</h2>{children}</section> }
 
-function LoginScreen({onLogin}:{onLogin:()=>void}) {
-  const savedCredentials = readJson(SAVED_CREDENTIALS_KEY, { username: '', password: '' });
-  const [username, setUsername] = useState(savedCredentials.username);
-  const [password, setPassword] = useState(savedCredentials.password);
+function PasswordGate({onUnlock}:{onUnlock:()=>void}) {
+  const [password, setPassword] = useState('');
   const [error, setError] = useState('');
 
   const submit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (username.trim() === AUTH_USER && password === AUTH_PASSWORD) {
-      localStorage.setItem(AUTH_KEY, AUTH_USER);
-      localStorage.setItem(SAVED_CREDENTIALS_KEY, JSON.stringify({ username: username.trim(), password }));
+    if (password === APP_PASSWORD) {
+      localStorage.setItem(AUTH_KEY, 'ok');
       setError('');
-      onLogin();
+      onUnlock();
       return;
     }
-    setError('Usuario o contraseña incorrectos.');
+    setError('Contraseña incorrecta.');
   };
 
   return <main className="login-screen flex min-h-screen items-center justify-center bg-[radial-gradient(circle_at_top_right,#12304d_0,#07111f_38%)] px-4 py-8 text-slate-100">
@@ -259,18 +254,11 @@ function LoginScreen({onLogin}:{onLogin:()=>void}) {
         <div className="rounded-xl bg-cyan-400/15 p-3"><ShieldCheck className="text-cyan-300"/></div>
         <div>
           <h1 className="text-2xl font-black">CyberKids Academy</h1>
-          <p className="text-sm text-slate-400">Acceso privado al curso</p>
+          <p className="text-sm text-slate-400">Acceso al curso</p>
         </div>
       </div>
 
       <form onSubmit={submit} className="grid gap-4">
-        <label className="grid gap-2 text-sm font-semibold text-slate-300">
-          Usuario
-          <div className="relative">
-            <User className="absolute left-3 top-3 h-4 w-4 text-slate-500"/>
-            <input value={username} onChange={e=>setUsername(e.target.value)} autoComplete="username" className="w-full rounded-xl border border-slate-700 bg-slate-900 px-10 py-3 outline-none focus:border-cyan-400"/>
-          </div>
-        </label>
         <label className="grid gap-2 text-sm font-semibold text-slate-300">
           Contraseña
           <div className="relative">
@@ -281,8 +269,6 @@ function LoginScreen({onLogin}:{onLogin:()=>void}) {
         {error && <div className="rounded-xl border border-rose-400/40 bg-rose-400/10 p-3 text-sm text-rose-200">{error}</div>}
         <button className="mt-2 rounded-xl bg-cyan-400 px-4 py-3 font-bold text-slate-950 hover:bg-cyan-300">Entrar al curso</button>
       </form>
-
-      <p className="mt-5 text-xs leading-6 text-slate-500">Esta autenticación es local en el navegador. Sirve para uso personal en esta webapp, no reemplaza seguridad de backend.</p>
     </section>
   </main>;
 }
