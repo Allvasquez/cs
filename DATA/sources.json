@@ -1,0 +1,95 @@
+{
+  "note": "Inventario local de PDFs usados como base temática para reforzar el curso. No se copian pasajes extensos; se integran temas en material educativo defensivo.",
+  "sources": [
+    {
+      "title": "Computer Network Security and Cyber Ethics",
+      "file": "../CyberSecurity/Computer Network Security and Cyber Ethics.pdf",
+      "usedFor": "Referencia temática para ampliar módulos, vocabulario, laboratorios seguros y lecturas sugeridas."
+    },
+    {
+      "title": "Cyber Security Analytics Technology and Automation",
+      "file": "../CyberSecurity/Cyber Security Analytics Technology and Automation.pdf",
+      "usedFor": "Referencia temática para ampliar módulos, vocabulario, laboratorios seguros y lecturas sugeridas."
+    },
+    {
+      "title": "Cyber Security Cryptography and Machine Learning",
+      "file": "../CyberSecurity/Cyber Security Cryptography and Machine Learning.pdf",
+      "usedFor": "Referencia temática para ampliar módulos, vocabulario, laboratorios seguros y lecturas sugeridas."
+    },
+    {
+      "title": "Cyber Security Engineering",
+      "file": "../CyberSecurity/Cyber Security Engineering.pdf",
+      "usedFor": "Referencia temática para ampliar módulos, vocabulario, laboratorios seguros y lecturas sugeridas."
+    },
+    {
+      "title": "Cyber Security Essentials",
+      "file": "../CyberSecurity/Cyber Security Essentials.pdf",
+      "usedFor": "Referencia temática para ampliar módulos, vocabulario, laboratorios seguros y lecturas sugeridas."
+    },
+    {
+      "title": "Cyber Security and Privacy",
+      "file": "../CyberSecurity/Cyber Security and Privacy.pdf",
+      "usedFor": "Referencia temática para ampliar módulos, vocabulario, laboratorios seguros y lecturas sugeridas."
+    },
+    {
+      "title": "Cyber Threat",
+      "file": "../CyberSecurity/Cyber Threat.pdf",
+      "usedFor": "Referencia temática para ampliar módulos, vocabulario, laboratorios seguros y lecturas sugeridas."
+    },
+    {
+      "title": "Cyber-Development-Cyber-Democracy and Cyber-Defense",
+      "file": "../CyberSecurity/Cyber-Development-Cyber-Democracy and Cyber-Defense.pdf",
+      "usedFor": "Referencia temática para ampliar módulos, vocabulario, laboratorios seguros y lecturas sugeridas."
+    },
+    {
+      "title": "Cyber-Physical Security",
+      "file": "../CyberSecurity/Cyber-Physical Security.pdf",
+      "usedFor": "Referencia temática para ampliar módulos, vocabulario, laboratorios seguros y lecturas sugeridas."
+    },
+    {
+      "title": "Cybersecurity Protecting Critical Infrastructures",
+      "file": "../CyberSecurity/Cybersecurity Protecting Critical Infrastructures.pdf",
+      "usedFor": "Referencia temática para ampliar módulos, vocabulario, laboratorios seguros y lecturas sugeridas."
+    },
+    {
+      "title": "Data Security in Cloud Computing",
+      "file": "../CyberSecurity/Data Security in Cloud Computing.pdf",
+      "usedFor": "Referencia temática para ampliar módulos, vocabulario, laboratorios seguros y lecturas sugeridas."
+    },
+    {
+      "title": "Hacking",
+      "file": "../CyberSecurity/Hacking.pdf",
+      "usedFor": "Referencia temática para ampliar módulos, vocabulario, laboratorios seguros y lecturas sugeridas."
+    },
+    {
+      "title": "Handbool of Big Data and IoT Security",
+      "file": "../CyberSecurity/Handbool of Big Data and IoT Security.pdf",
+      "usedFor": "Referencia temática para ampliar módulos, vocabulario, laboratorios seguros y lecturas sugeridas."
+    },
+    {
+      "title": "Insider Attack and Cyber Security",
+      "file": "../CyberSecurity/Insider Attack and Cyber Security.pdf",
+      "usedFor": "Referencia temática para ampliar módulos, vocabulario, laboratorios seguros y lecturas sugeridas."
+    },
+    {
+      "title": "Online Security for Everyone",
+      "file": "../CyberSecurity/Online Security for Everyone.pdf",
+      "usedFor": "Referencia temática para ampliar módulos, vocabulario, laboratorios seguros y lecturas sugeridas."
+    },
+    {
+      "title": "The Basics of Cyber Warfare",
+      "file": "../CyberSecurity/The Basics of Cyber Warfare.pdf",
+      "usedFor": "Referencia temática para ampliar módulos, vocabulario, laboratorios seguros y lecturas sugeridas."
+    },
+    {
+      "title": "The Dark web",
+      "file": "../CyberSecurity/The Dark web.pdf",
+      "usedFor": "Referencia temática para ampliar módulos, vocabulario, laboratorios seguros y lecturas sugeridas."
+    },
+    {
+      "title": "The NICE Cyber Security Framework",
+      "file": "../CyberSecurity/The NICE Cyber Security Framework.pdf",
+      "usedFor": "Referencia temática para ampliar módulos, vocabulario, laboratorios seguros y lecturas sugeridas."
+    }
+  ]
+}

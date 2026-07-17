@@ -1,0 +1,11 @@
+{
+  "name": "CyberKids Academy",
+  "short_name": "CyberCourse",
+  "description": "Curso privado de ciberseguridad con laboratorios, exámenes y ruta profesional.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#07111f",
+  "theme_color": "#07111f",
+  "orientation": "portrait-primary"
+}
